@@ -1,0 +1,227 @@
+.workspace-calendar-overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 396 / 172;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.workspace-calendar {
+  position: absolute;
+  top: calc(100% * 42 / 172);
+  left: calc(100% * 94 / 396);
+  width: calc(100% * 30 / 396);
+  height: calc(100% * 34 / 172);
+  container-type: inline-size;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.workspace-calendar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0b1c29;
+  clip-path: polygon(0 12%, 8% 12%, 8% 0, 92% 0, 92% 8%, 100% 8%, 100% 92%, 92% 92%, 92% 100%, 0 100%);
+}
+
+.workspace-calendar::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  translate: -50% -50%;
+}
+
+.calendar-paper {
+  position: absolute;
+  inset: 9% 7% 6%;
+  background: linear-gradient(#48616f 19%, #0b1c29 19% 24%, #f6eacb 24% 88%, #cec0a6 88% 94%, #9c8f84 94%);
+  clip-path: polygon(8% 0, 92% 0, 92% 5%, 100% 5%, 100% 89%, 92% 89%, 92% 96%, 83% 96%, 83% 100%, 0 100%, 0 5%, 8% 5%);
+  box-shadow: inset 0 2px #77909b, inset 2px 0 #fff4df35;
+}
+
+.calendar-binding {
+  position: absolute;
+  inset: 2% 0 auto;
+  height: 18%;
+}
+
+.calendar-binding::before,
+.calendar-binding::after {
+  content: "";
+  position: absolute;
+  width: 13%;
+  height: 100%;
+  background: linear-gradient(90deg, #313d4e 28%, #c4c7cb 28% 65%, #82919d 65%);
+  outline: 1px solid #081420;
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 78% 83%, 78% 100%, 22% 100%, 22% 83%, 0 83%);
+}
+
+.calendar-binding::before { left: 21%; }
+.calendar-binding::after { right: 21%; }
+
+.calendar-fold {
+  position: absolute;
+  right: 0;
+  bottom: 10%;
+  width: 25%;
+  height: 21%;
+  background: #ac9c8a;
+  clip-path: polygon(78% 0, 100% 0, 100% 100%, 0 100%, 0 78%, 26% 78%, 26% 52%, 52% 52%, 52% 26%, 78% 26%);
+}
+
+.workspace-calendar time {
+  position: absolute;
+  inset: 28% 7% 14%;
+  display: grid;
+  place-items: center;
+  color: #102331;
+  font: 70cqw / 1 var(--font-pixel);
+}
+
+.workspace-calendar:hover time { color: #1b635a; }
+
+.workspace-calendar-panel {
+  position: fixed;
+  z-index: 40;
+  width: min(23rem, 100vw - 8px);
+  max-height: 100dvh;
+  overflow: auto;
+  padding: 4px;
+  text-align: center;
+  font: 1.35rem / 1 var(--font-pixel);
+}
+
+.workspace-calendar-panel:focus { outline: none; }
+.workspace-calendar:focus-visible,
+.workspace-calendar-panel :is(button, .calendar-drag):focus-visible {
+  outline: 2px solid #268c79;
+  outline-offset: -2px;
+}
+
+.calendar-titlebar {
+  display: flex;
+  align-items: stretch;
+  font-family: var(--font-pixel);
+}
+
+.calendar-drag {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-inline: .65rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.calendar-drag:active { cursor: grabbing; }
+
+.calendar-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.calendar-close span {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: #234e55;
+  border: 2px solid #102f39;
+  box-shadow: inset 1px 1px #7eaaa3;
+}
+
+.calendar-close span::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: currentColor;
+  clip-path: polygon(0 0, 25% 0, 25% 20%, 50% 40%, 75% 20%, 75% 0, 100% 0, 100% 25%, 80% 25%, 60% 50%, 80% 75%, 100% 75%, 100% 100%, 75% 100%, 75% 80%, 50% 60%, 25% 80%, 25% 100%, 0 100%, 0 75%, 20% 75%, 40% 50%, 20% 25%, 0 25%);
+}
+
+.calendar-close:hover { color: #a7e2ca; }
+
+.calendar-content {
+  display: grid;
+  gap: .65rem;
+  padding: .25rem .55rem .6rem;
+}
+
+.calendar-summary {
+  display: grid;
+  gap: .3rem;
+  line-height: 1.1;
+}
+
+.calendar-month {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: .15rem;
+}
+
+.calendar-month h2 { font: 1.5rem / 1 var(--font-pixel); }
+
+.calendar-month button {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.calendar-month button span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 25px;
+  border: 2px solid currentColor;
+  box-shadow: inset 1px 1px #fffaf0;
+}
+
+.calendar-month button span::before {
+  content: "";
+  width: 9px;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(66% 0, 100% 0, 100% 22%, 66% 22%, 66% 34%, 33% 34%, 33% 66%, 66% 66%, 66% 78%, 100% 78%, 100% 100%, 66% 100%, 66% 88%, 33% 88%, 33% 72%, 0 72%, 0 28%, 33% 28%, 33% 12%, 66% 12%);
+}
+
+.calendar-month button:last-child span::before { scale: -1 1; }
+
+.calendar-month button:hover { color: #207266; }
+
+.calendar-content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar-content :is(th, td) {
+  height: 34px;
+  border: 1px solid #213844;
+}
+
+.calendar-content th { height: 29px; font-size: 1rem; text-transform: uppercase; }
+.calendar-content td { position: relative; }
+.calendar-content td[data-today="true"] { background: var(--window-accent); }
+.calendar-content td button {
+  display: block;
+  width: 100%;
+  min-height: 33px;
+  cursor: pointer;
+}
+
+.calendar-check {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 11px;
+  height: 9px;
+  background: #216b50;
+  clip-path: polygon(0 44%, 18% 44%, 18% 66%, 36% 66%, 36% 44%, 54% 44%, 54% 22%, 72% 22%, 72% 0, 100% 0, 100% 33%, 82% 33%, 82% 55%, 64% 55%, 64% 77%, 46% 77%, 46% 100%, 18% 100%, 18% 78%, 0 78%);
+}

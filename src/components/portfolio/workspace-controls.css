@@ -1,0 +1,110 @@
+.workspace-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1187 / 515;
+  pointer-events: none;
+}
+
+.workspace-controls .workspace-light-off {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  image-rendering: pixelated;
+}
+
+.workspace-bulb-off {
+  position: absolute;
+  left: calc(100% * 86 / 396);
+  top: calc(100% * 89 / 172);
+  width: calc(100% * 9 / 396);
+  height: calc(100% * 4 / 172);
+  background: linear-gradient(#e2e5e4 50%, #c6cdd0 50%);
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 89% 75%, 89% 100%, 11% 100%, 11% 75%, 0 75%);
+  opacity: 0;
+}
+
+.workspace-controls[data-lamp-on="false"] :is(.workspace-light-off, .workspace-bulb-off) { opacity: 1; }
+
+@media (min-width: 64rem) {
+  .hero-copy { pointer-events: none; }
+  .hero-copy a { pointer-events: auto; }
+}
+
+.workspace-control {
+  position: absolute;
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% -50%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.workspace-control:focus-visible {
+  outline: none;
+}
+
+.workspace-control:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  top: -7px;
+  width: 10px;
+  height: 6px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%);
+}
+
+.lamp-switch {
+  left: 22.7%;
+  top: 54%;
+  width: 12%;
+  height: 23%;
+}
+
+.poodle-target {
+  left: 10.4%;
+  top: 69%;
+  width: 16%;
+  height: 20%;
+}
+
+.workspace-controls .poodle-bubble {
+  --frame-step: 3px;
+  --frame-stroke: 2px;
+  --frame-face: var(--color-page);
+  --frame-edge: var(--color-accent);
+  position: absolute;
+  left: 1%;
+  bottom: 43%;
+  width: max-content;
+  padding: .12em .55em;
+  color: #d9fff4;
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.poodle-bubble-tail {
+  position: absolute;
+  left: 28%;
+  top: calc(100% - 2px);
+  width: 10px;
+  height: 8px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 65% 100%, 65% 60%, 30% 60%, 30% 30%, 0 30%);
+}
+
+@media (min-width: 64rem) {
+  .workspace-controls .poodle-bubble { left: 10%; }
+  .poodle-bubble-tail { left: 10%; }
+}
+
+.hero-art:has(.workspace-controls[data-poodle-awake="true"]) .poodle-eye {
+  animation: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-controls :is(.workspace-light-off, .workspace-bulb-off) { transition: opacity 200ms ease-out; }
+}

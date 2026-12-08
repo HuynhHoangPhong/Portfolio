@@ -1,0 +1,78 @@
+.workspace-greeting {
+  position: absolute;
+  top: calc(100% * 515 / 591 * 35 / 172);
+  left: calc(100% * 250 / 396);
+  width: calc(100% * 64 / 396);
+  aspect-ratio: 64 / 54;
+}
+
+.workspace-greeting .greeting-pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.workspace-greeting:is([data-phase="turning"], [data-phase="returning"]) .greeting-turn,
+.workspace-greeting[data-phase="greeting"] .greeting-facing {
+  visibility: visible;
+}
+
+.greeting-trigger {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.greeting-trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.workspace-greeting .greeting-bubble {
+  --frame-step: 3px;
+  --frame-stroke: 2px;
+  --frame-face: var(--color-page);
+  --frame-edge: var(--color-accent);
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  right: -10%;
+  width: max-content;
+  padding: .12em .55em;
+  color: #d9fff4;
+  font-size: clamp(1rem, 2vw, 1.65rem);
+  pointer-events: none;
+}
+
+.greeting-bubble::after {
+  box-shadow: none;
+}
+
+.greeting-tail {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: 21%;
+  width: 12px;
+  height: 10px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 75% 30%, 75% 60%, 50% 60%, 50% 100%, 0 100%);
+}
+
+.hero-art:has(.workspace-greeting:not([data-phase="idle"])) .typing-hand {
+  visibility: hidden;
+}
+
+.hero-art:has(.workspace-greeting:not([data-phase="idle"])) .monitor-code {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-greeting .greeting-pose { display: none; }
+}
