@@ -36,7 +36,7 @@ Projects displays two empty frames while the project list is empty. Add entries 
 
 Hero animations use React for positioning and CSS keyframes for stepped pixel motion. Coffee steam, subtle poodle movement and blinking, and typing hands are layered over the workspace illustration. The scene is static with reduced motion, and typing plays once on narrow screens.
 
-A small record player beside the laptop opens the Jukebox. Its switch plays or pauses a bundled instrumental loop, and its arrow buttons seek backward or forward by 10 seconds. Minimizing keeps the music playing. Closing the window or pressing Escape stops the music and resets the track. The record spins during playback unless reduced motion is enabled.
+A small record player beside the laptop opens the Jukebox. Drag any part of the window outside its controls, or focus the top edge and use the arrow keys to move it. Select the track title to choose an instrumental recording. The switch plays or pauses the selected recording, and the arrow buttons seek backward or forward by 10 seconds. Minimizing keeps the music playing. Closing the window stops the music and resets the track. During playback, the record label spins beneath the stationary tonearm. Reduced motion disables the spin.
 
 The character greets visitors after a short mouse hover, a tap, or keyboard activation. React swaps the head-and-neck poses and displays a pixel dialogue bubble based on the visitor's local hour. Reduced motion displays the greeting immediately.
 
@@ -49,3 +49,11 @@ The shelf clock displays Ho Chi Minh City time in 24-hour format. It updates on 
 The site bundles Jersey 15 for headings and VT323 for body text. The shared `pixel-frame` class provides stepped corners and hard highlights and shadows for cards, thumbnails, skill tags, and buttons. The main workspace illustration is a lossless 396 × 172 pixel-grid asset with a limited palette and pixelated scaling. A separate, softly blended strip extends the illustration into the Projects background. Navigation uses short mint pixel flames at the lower corners on pointer hover and keyboard focus. CSS motion respects the device's reduced-motion preference.
 
 The wall calendar displays the current day in Ho Chi Minh City. Open it to browse months across years and see how many calendar days remain after today. Drag the title bar or use arrow keys while it is focused to move the window. The current day's cell toggles a green check and saves it in this browser. Previous checks remain visible, and skipped days stay blank.
+
+## Jukebox music credits
+
+The following recordings are included as downloaded from the artists and licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+- [Almost in F](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100394) by Kevin MacLeod, from Incompetech.
+- [Gymnopédie No. 1](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787) by Erik Satie, recorded by Kevin MacLeod, from Incompetech.
+- [Snowfall](https://www.scottbuckley.com.au/library/snowfall/) by Scott Buckley, from the Scott Buckley Creative Commons Music Library.
