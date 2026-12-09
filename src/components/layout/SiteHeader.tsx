@@ -11,7 +11,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ isRaining, onToggleRain }: SiteHeaderProps) {
   return (
-    <header className="border-b-[5px] border-[#62809b] bg-[#0b1b28]">
+    <header className="viewer-header bg-[#0b1b28]">
       <nav aria-label="Portfolio" className="page-width flex items-center gap-2 py-2 sm:gap-3">
         {sections.map(({ id, label }) => (
           <a key={id} href={`#${id}`} className="pixel-frame nav-button inline-flex min-h-11 flex-1 items-center justify-center px-2 font-pixel text-xl sm:min-w-28 sm:flex-none sm:px-4 sm:text-2xl">

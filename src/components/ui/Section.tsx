@@ -8,8 +8,8 @@ interface SectionProps {
 
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="min-w-0 scroll-mt-6">
-      <h2 id={`${id}-title`} className="section-heading mb-5 font-pixel text-[2.5rem] leading-none sm:text-5xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="portfolio-section pixel-frame min-w-0 scroll-mt-6">
+      <h2 id={`${id}-title`} className="portfolio-section-title pixel-frame font-pixel">
         {title}
       </h2>
       {children}

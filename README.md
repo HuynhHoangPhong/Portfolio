@@ -5,7 +5,7 @@ The personal portfolio of Huỳnh Hoàng Phong.
 ## Scope
 
 - **Public portfolio.** A responsive pixel-art page for exploring projects, skills, and research. Project cards can be populated as content becomes available.
-- **Admin page.** A planned interface for updating portfolio content and skills. The workflow and editing controls will be discussed separately.
+- **Local admin.** A pixel-art editor for projects, skill groups, and research entries.
 
 ## Run locally
 
@@ -26,11 +26,18 @@ Run `npm run build` to type-check the code and generate a production build in `d
 | `src/components/layout/` | Navigation and shared layout |
 | `src/components/portfolio/` | Hero, Projects, Skills, and Research sections |
 | `src/components/ui/` | Shared presentation components |
-| `src/data/portfolio.ts` | Profile, project list, skill groups, and research content |
+| `src/data/portfolio.ts` | Profile and content types |
+| `src/data/portfolio-content.json` | Public projects, skill groups, and research |
 | `src/styles.css` | Shared palette, typography, pixel frames, and motion |
 | `src/assets/` | Page illustrations |
 
-Projects displays two empty frames while the project list is empty. Add entries to `projects` to render project cards. Edit `skillGroups` to update the Skills section. Both sections receive their data through props so they can later use the admin data source.
+After starting Vite, open [the local admin](http://localhost:5173/admin). Select Projects, Skills, or Research. **Save entry** and confirmed deletions update the local Viewer immediately when it is open in the same browser on the same address. Use **View Profile** to open it. These preview changes are kept in browser storage. Use **Save content** to write the project's `src/data/portfolio-content.json` through the browser's file picker. Browsers without the picker download the JSON instead. In that case, replace the project file with the download. Commit and deploy the content file to publish changes.
+
+The Viewer displays up to two project cards at once on desktop and one on smaller screens. With more than two projects, the desktop carousel advances one card at a time unless reduced motion is enabled or autoplay is paused. Research links and project demo links use the same external-link indicator.
+
+The admin is available only on a loopback address in Vite development mode. The production bundle contains the public portfolio and its published data. There is no hosted admin endpoint. A future hosted editor would need server-side authentication and authorization before accepting content changes.
+
+In the admin, use Tab to focus a control, then the arrow keys to move between nearby controls. Enter or Space activates a focused button. Moving or selecting a control plays a short electronic sound unless muted in the sidebar. Up and Down move between form fields. In a multiline field, they move the caret until it reaches the start or end of the text.
 
 ## Design and interaction
 
