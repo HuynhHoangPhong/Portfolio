@@ -53,12 +53,11 @@
   outline-offset: 2px;
 }
 
-.hero:has(.workspace-clock-panel:not([hidden])) { z-index: 2; }
-
-.workspace-clock-overlay .workspace-clock-panel {
-  position: absolute;
-  top: calc(100% * 33 / 172 + 6px);
-  left: calc(100% * 140 / 396);
+.workspace-clock-panel {
+  position: fixed;
+  z-index: 40;
+  max-height: 100dvh;
+  overflow-y: auto;
   width: min(21rem, calc(100vw - 1rem));
   padding: .65rem .75rem .75rem;
   pointer-events: auto;
@@ -191,17 +190,3 @@
 
 .clock-fields input:disabled { opacity: .7; }
 .clock-status { margin-top: .5rem; color: #803f23; }
-
-@media (width < 64rem) {
-  .workspace-clock-overlay .workspace-clock-panel {
-    left: 50%;
-    translate: -50% 0;
-  }
-}
-
-.workspace-clock-overlay .workspace-clock-panel[data-positioned="true"] {
-  position: fixed;
-  translate: none;
-  max-height: 100dvh;
-  overflow-y: auto;
-}

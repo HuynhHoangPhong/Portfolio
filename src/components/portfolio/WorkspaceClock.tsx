@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { WorkspaceTimer } from './WorkspaceTimer'
 import './workspace-clock.css'
 
@@ -61,11 +62,17 @@ export function WorkspaceClock() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = panel.current
-    if (!open || !dialog) return
-    dialog.focus()
-    const clampPosition = () => setPosition((previous) => previous && keepOnScreen(previous, dialog))
+    const anchor = trigger.current
+    if (!open || !dialog || !anchor) return
+    const rect = anchor.getBoundingClientRect()
+    const initial = {
+      x: window.matchMedia('(min-width: 64rem)').matches ? rect.left : (document.documentElement.clientWidth - dialog.offsetWidth) / 2,
+      y: rect.bottom + 8,
+    }
+    dialog.focus({ preventScroll: true })
+    const clampPosition = () => setPosition((previous) => keepOnScreen(previous ?? initial, dialog))
     const resize = new ResizeObserver(clampPosition)
     resize.observe(dialog)
     clampPosition()
@@ -127,7 +134,7 @@ export function WorkspaceClock() {
             : <time className="workspace-clock-digits" dateTime={`${time}:00+07:00`}>{time}</time>}
         </span>
       </button>
-      <section
+      {createPortal(<section
         id="workspace-clock-panel"
         className="pixel-frame pixel-window workspace-clock-panel"
         role="dialog"
@@ -135,7 +142,6 @@ export function WorkspaceClock() {
         tabIndex={-1}
         ref={panel}
         hidden={!open}
-        data-positioned={position !== null}
         style={position ? { left: position.x, top: position.y } : undefined}
         onKeyDown={(event) => {
           if (event.key === 'Escape') hidePanel('closed')
@@ -166,7 +172,7 @@ export function WorkspaceClock() {
           <p className="clock-time-zone">Ho Chi Minh City · UTC+7</p>
         </div>
         <WorkspaceTimer hidden={view !== 'timer'} onMinutesChange={setTimerMinutes} />
-      </section>
+      </section>, document.body)}
     </div>
   )
 }
