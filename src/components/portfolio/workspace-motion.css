@@ -22,22 +22,10 @@
 
   .coffee-steam {
     position: absolute;
-    left: calc(102 * var(--art-pixel));
-    top: calc(95 * var(--art-pixel));
+    left: calc(126 * var(--art-pixel));
+    top: calc(101 * var(--art-pixel));
     width: calc(13 * var(--art-pixel));
     height: calc(15 * var(--art-pixel));
-  }
-
-  .coffee-steam::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #3c3b3c, #172837 82%);
-    clip-path: polygon(18% 3%, 80% 3%, 98% 40%, 80% 78%, 80% 96%, 4% 96%, 4% 65%, 23% 43%);
-  }
-
-  .hero-art:has(.workspace-controls[data-lamp-on="false"]) .coffee-steam::before {
-    background: #162532;
   }
 
   .coffee-steam span {

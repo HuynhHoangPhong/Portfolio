@@ -9,6 +9,7 @@ import { WorkspaceControls } from './WorkspaceControls'
 import { WorkspaceWindow } from './WorkspaceWindow'
 import { WorkspaceClock } from './WorkspaceClock'
 import { WorkspaceCalendar } from './WorkspaceCalendar'
+import { WorkspaceRecordPlayer } from './WorkspaceRecordPlayer'
 
 export function Hero({ isRaining }: { isRaining: boolean }) {
   return (
@@ -35,6 +36,7 @@ export function Hero({ isRaining }: { isRaining: boolean }) {
         <WorkspaceClock />
         <WorkspaceCalendar />
         <WorkspaceControls />
+        <WorkspaceRecordPlayer />
         <WorkspaceMotion />
         <img className="hero-art-emblem" src={sguEmblem} width="48" height="54" alt="" />
         <img className="hero-art-edge" src={workspaceEdge} width="1187" height="76" alt="" />

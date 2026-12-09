@@ -36,6 +36,8 @@ Projects displays two empty frames while the project list is empty. Add entries 
 
 Hero animations use React for positioning and CSS keyframes for stepped pixel motion. Coffee steam, subtle poodle movement and blinking, and typing hands are layered over the workspace illustration. The scene is static with reduced motion, and typing plays once on narrow screens.
 
+A small record player beside the laptop opens the Jukebox. Its switch plays or pauses a bundled instrumental loop, and its arrow buttons seek backward or forward by 10 seconds. Minimizing keeps the music playing. Closing the window or pressing Escape stops the music and resets the track. The record spins during playback unless reduced motion is enabled.
+
 The character greets visitors after a short mouse hover, a tap, or keyboard activation. React swaps the head-and-neck poses and displays a pixel dialogue bubble based on the visitor's local hour. Reduced motion displays the greeting immediately.
 
 The desk lamp and poodle are interactive. Activating the lamp toggles the warm light in the workspace. Activating the poodle briefly opens its eyes and shows a pixel speech bubble.

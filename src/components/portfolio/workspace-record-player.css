@@ -1,0 +1,144 @@
+.workspace-record-scene {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1187 / 515;
+  pointer-events: none;
+}
+
+.old-coffee-steam-mask {
+  position: absolute;
+  left: calc(100% * 100 / 396);
+  top: calc(100% * 94 / 172);
+  width: calc(100% * 17 / 396);
+  height: calc(100% * 18 / 172);
+  background: linear-gradient(90deg, #343337, #172837 75%);
+  mask-image: linear-gradient(to right, transparent, black 20% 83%, transparent), linear-gradient(to bottom, transparent, black 12% 90%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-art:has(.workspace-controls[data-lamp-on="false"]) .old-coffee-steam-mask { background: #162532; }
+
+.old-coffee-base-mask {
+  position: absolute;
+  left: calc(100% * 95 / 396);
+  top: calc(100% * 108 / 172);
+  width: calc(100% * 28 / 396);
+  height: calc(100% * 25 / 172);
+  background: linear-gradient(105deg, #514238, #303036 55%, #25333c);
+  mask-image: linear-gradient(to right, transparent, black 13% 90%, transparent), linear-gradient(to bottom, transparent, black 10% 89%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-art:has(.workspace-controls[data-lamp-on="false"]) .old-coffee-base-mask { background: #182a36; }
+
+.hero-art .record-player {
+  position: absolute;
+  left: calc(100% * 83 / 396);
+  top: calc(100% * 99 / 172);
+  width: calc(100% * 48 / 396);
+  height: auto;
+  image-rendering: pixelated;
+  /* Keep the front edge level and match the laptop's depth direction. */
+  transform: scaleX(-1);
+  filter: brightness(.86) saturate(.73) drop-shadow(0 2px 1px #101820a6);
+}
+
+.hero-art:has(.workspace-controls[data-lamp-on="false"]) .record-player {
+  filter: brightness(.65) saturate(.6) drop-shadow(0 2px 1px #101820a6);
+}
+
+.hero-art .moved-coffee {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  clip-path: polygon(24.75% 64%, 29.1% 64%, 29.1% 66%, 30.3% 66%, 30.3% 72.5%, 29.1% 72.5%, 29.1% 75.4%, 25% 75.4%, 24.75% 73%);
+  transform-origin: 25% 64%;
+  scale: .8;
+  translate: calc(100% * 26 / 396) calc(100% * 6 / 172);
+}
+
+.jukebox-trigger {
+  left: 27%;
+  top: 65%;
+  width: 9%;
+  height: 13%;
+}
+
+
+.jukebox-panel {
+  position: fixed;
+  z-index: 50;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: min(25rem, calc(100vw - 1rem), calc((100dvh - 1rem) * 1.066));
+  aspect-ratio: 1295 / 1215;
+  color: #fff0ca;
+  background: url('../../assets/jukebox-panel.png') center / 100% 100%;
+  clip-path: polygon(12.7% 4.3%, 87.3% 4.3%, 89.6% 7%, 89.6% 92.5%, 87.7% 94.8%, 12.3% 94.8%, 10.5% 92.5%, 10.5% 7%);
+}
+
+.jukebox-header h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.jukebox-panel button {
+  position: absolute;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% -50%;
+}
+
+.jukebox-panel button:focus-visible {
+  outline: 2px dashed #fff0ca;
+  outline-offset: -4px;
+}
+
+.jukebox-header button { top: 10%; width: 7%; height: 7.5%; }
+.jukebox-header button:first-of-type { left: 75.4%; }
+.jukebox-header button:last-of-type { left: 83.6%; }
+.jukebox-controls button { top: 85.2%; width: 19%; height: 12%; }
+.jukebox-controls button:first-child { left: 26%; }
+.jukebox-controls button:last-child { left: 74.1%; }
+.jukebox-controls .jukebox-switch { left: 50%; width: 17.8%; }
+
+.jukebox-switch[aria-checked="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 6% 0;
+  background: url('../../assets/jukebox-panel.png') 49.9% 89.5% / 563% 950%;
+  scale: -1 1;
+}
+
+.jukebox-disc-label {
+  position: absolute;
+  left: 37.5%;
+  top: 35.35%;
+  width: 17.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('../../assets/jukebox-panel.png') 45.6% 43.6% / 562% auto;
+}
+
+.jukebox-panel > [role="alert"] {
+  position: absolute;
+  inset: auto 17% 22%;
+  padding: .25em;
+  background: #382017;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jukebox-disc-label { animation: jukebox-spin 2s steps(24) infinite paused; }
+  .jukebox-panel[data-playing="true"] .jukebox-disc-label { animation-play-state: running; }
+}
+
+@keyframes jukebox-spin { to { rotate: 1turn; } }
